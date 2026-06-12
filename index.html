@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Roqaia</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia, serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:url("background.jpg") center center/cover no-repeat;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.55);
+}
+
+.screen{
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+background:rgba(255,255,255,.95);
+padding:40px;
+border-radius:20px;
+max-width:550px;
+width:90%;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+h1{
+margin-bottom:20px;
+}
+
+p{
+margin-bottom:25px;
+line-height:1.6;
+}
+
+button{
+padding:12px 24px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+margin:10px;
+}
+
+.yes{
+background:#d4af37;
+color:white;
+}
+
+.no{
+background:#444;
+color:white;
+}
+
+.hidden{
+display:none;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 4s linear forwards;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-400px);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div id="welcome" class="screen">
+<div class="card">
+<h1>Roqaia</h1>
+<p>I need your assistance with an important decision.</p>
+<button class="yes" onclick="openQuestion()">Open Invitation</button>
+</div>
+</div>
+
+<div id="question" class="screen hidden">
+<div class="card">
+<h1>Would you be interested in hanging out sometime?</h1>
+
+<button class="yes" onclick="acceptInvite()">
+Absolutely 😎
+</button>
+
+<button id="noBtn" class="no">
+Maybe Later 🤔
+</button>
+
+</div>
+</div>
+
+<div id="details" class="screen hidden">
+<div class="card">
+
+<h1>Great Choice 🎉</h1>
+
+<form action="https://formsubmit.co/YOUR_EMAIL@gmail.com" method="POST">
+
+<input type="hidden" name="_subject" value="New Hangout Response From Roqaia">
+
+<input type="hidden" name="_captcha" value="false">
+
+<input type="date" name="Date" required>
+
+<select name="Activity" required>
+<option value="">Choose an activity</option>
+<option>☕ Coffee</option>
+<option>🍔 Food</option>
+<option>🎬 Movie</option>
+<option>🎳 Bowling</option>
+<option>🎮 Arcade</option>
+<option>🎁 Surprise Me</option>
+</select>
+
+<input
+type="text"
+name="Favorite Food"
+placeholder="Favorite food"
+required>
+
+<button class="yes" type="submit">
+Confirm
+</button>
+
+</form>
+
+</div>
+</div>
+
+<script>
+
+function openQuestion(){
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("question").classList.remove("hidden");
+}
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+const x=Math.random()*(window.innerWidth-150);
+const y=Math.random()*(window.innerHeight-80);
+
+noBtn.style.position="fixed";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+});
+
+function acceptInvite(){
+
+document.getElementById("question").classList.add("hidden");
+document.getElementById("details").classList.remove("hidden");
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="🎉";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="100vh";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},4000);
+
+}
+}
+
+</script>
+
+</body>
+</html>
